@@ -279,6 +279,12 @@ function prepareBook(book) {
   }
 
   reducedMotion.addEventListener('change', () => bookMontages.get(pages)?.cancel());
+  book.nextElementSibling?.querySelectorAll('[data-source-book]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      turnTo(Number(link.dataset.sourceBook));
+    });
+  });
   book.addEventListener('click', event => {
     const button = event.target.closest('[data-book-index], [data-book-step]');
     if (!button) return;
@@ -306,7 +312,8 @@ function prepareBook(book) {
     turnTo(current + (dx < 0 ? 1 : -1));
   }, {passive: false});
 
-  turnTo(0);
+  const linkedSpread = spreads.findIndex(spread => '#' + spread.id === location.hash);
+  turnTo(Math.max(0, linkedSpread));
   navigation.hidden = spreads.length === 1;
   controls.hidden = spreads.length === 1;
 }
@@ -473,7 +480,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       reveal.unobserve(entry.target);
     }
   }, {threshold: .18});
-  document.querySelectorAll('[data-reveal]').forEach(element => reveal.observe(element));
+  document.querySelectorAll('[data-reveal], [data-reveal-part]').forEach(element => reveal.observe(element));
 }
 window.addEventListener('pagehide', () => stopProjection());
 window.addEventListener('hashchange', followLegacyRoute);
