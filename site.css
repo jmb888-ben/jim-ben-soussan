@@ -384,6 +384,8 @@ img { display: block; max-width: 100%; height: auto; }
   border: 1px solid #8e8173;
   --muted: var(--paper-text);
 }
+.research-spread--notes { display: block; }
+.research-spread--notes .research-note { max-width: 62ch; }
 .research-variation { grid-column: 2; grid-row: 1; }
 .research-observation { align-self: end; margin-top: clamp(18px, 3vw, 43px); }
 .research-spread:nth-of-type(even) .research-note { grid-column: 3; grid-row: 1; }
